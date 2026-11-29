@@ -207,7 +207,7 @@ test("apply-decisions does not promote unrelated linked open PRs", () => {
       promotionGhMock({
         number: 333,
         title: "Related activity PR",
-        itemCreatedAt: "2026-05-20T00:00:00Z",
+        itemCreatedAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
         comment: synced.comment,
         linkedPulls: {
           401: {
@@ -275,7 +275,7 @@ test("apply-decisions does not promote unrelated linked merged PRs", () => {
       promotionGhMock({
         number: 334,
         title: "Related merged activity PR",
-        itemCreatedAt: "2026-05-20T00:00:00Z",
+        itemCreatedAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
         comment: synced.comment,
         linkedPulls: {
           402: {
